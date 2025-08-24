@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+// package mimir;
+
+option go_package = "github.com/GeminiZA/Mimir/pb";
+
+import "google/protobuf/timestamp.proto";
+
+service Mimir {
+  rpc RecordLogs(stream Log) returns (RecordLogsResponse) {};
+}
+
+message Log {
+  bytes clientID = 1;
+  google.protobuf.Timestamp timestamp = 2;
+  string message = 3;
+}
+
+message RecordLogsResponse {}
